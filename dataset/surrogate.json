@@ -1,0 +1,17 @@
+{
+	"name": "surrogate",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "surrogare"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,20 @@
+{
+	"name": "Azure_SQL_Distinct",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "OldDatasets"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "sales_store_distinct"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

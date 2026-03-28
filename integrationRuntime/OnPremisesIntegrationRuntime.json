@@ -1,0 +1,12 @@
+{
+	"name": "OnPremisesIntegrationRuntime",
+	"properties": {
+		"type": "SelfHosted",
+		"typeProperties": {
+			"linkedInfo": {
+				"resourceId": "/subscriptions/bb39cd94-200a-48c0-9f3b-4cc84dc58b4f/resourcegroups/rg_aman/providers/Microsoft.DataFactory/factories/adf-aman-test/integrationruntimes/SQLIntegrationRuntime",
+				"authorizationType": "Rbac"
+			}
+		}
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"name": "SalesStore_SQL",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "sales_store_final"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

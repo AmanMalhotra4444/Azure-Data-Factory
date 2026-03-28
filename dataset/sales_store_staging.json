@@ -1,0 +1,17 @@
+{
+	"name": "sales_store_staging",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "sales_store_staging"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

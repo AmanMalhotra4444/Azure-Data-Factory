@@ -1,0 +1,79 @@
+{
+	"name": "RemovingDuplicates_Transformation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SalesStore1",
+						"type": "DatasetReference"
+					},
+					"name": "SalesStore1"
+				},
+				{
+					"dataset": {
+						"referenceName": "SalesStore2",
+						"type": "DatasetReference"
+					},
+					"name": "SaleStore2"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "Azure_SQL_Distinct",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "union1"
+				},
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "Aggregation"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          BusinessEntityID as short,",
+				"          Name as string,",
+				"          SalesPersonID as short,",
+				"          {Modified Date} as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> SalesStore1",
+				"source(output(",
+				"          BusinessEntityID as short,",
+				"          Name as string,",
+				"          SalesPersonID as short,",
+				"          {Modified Date} as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> SaleStore2",
+				"SalesStore1, SaleStore2 union(byName: true)~> union1",
+				"union1 derive({Modified Date} = toDate({Modified Date}, 'dd MMMM yyyy')) ~> derivedColumn1",
+				"derivedColumn1 aggregate(groupBy(BusinessEntityID),",
+				"     {Modified Date} = max({Modified Date}),",
+				"          each(match(name!='BusinessEntityID'&&name!='Modified Date'), $$ = first($$))) ~> Aggregation",
+				"Aggregation sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}

@@ -1,0 +1,65 @@
+{
+	"name": "Fixed_length_Transformation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "Fixed_Line_text",
+						"type": "DatasetReference"
+					},
+					"name": "FixedLineText"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "Azure_SQL_copy1",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "select1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          {Name      Address   State    Phone     } as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> FixedLineText",
+				"FixedLineText derive(Name = substring({Name      Address   State    Phone     }, 1, 10),",
+				"          Address = substring({Name      Address   State    Phone     },11, 10),",
+				"          State = substring({Name      Address   State    Phone     }, 21, 9),",
+				"          PhoneNo = substring({Name      Address   State    Phone     }, 31,10)) ~> derivedColumn1",
+				"derivedColumn1 select(mapColumn(",
+				"          Name,",
+				"          Address,",
+				"          State,",
+				"          PhoneNo",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"select1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     recreate:true,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}

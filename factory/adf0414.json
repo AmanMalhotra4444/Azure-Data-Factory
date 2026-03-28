@@ -1,0 +1,9 @@
+{
+	"name": "adf0414",
+	"location": "southindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "48f68ba3-39fc-4314-8595-92d5641540bc",
+		"tenantId": "499bc21a-7640-4bff-a633-576f46fd6bf4"
+	}
+}
