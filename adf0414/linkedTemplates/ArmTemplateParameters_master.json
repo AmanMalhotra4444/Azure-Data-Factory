@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf0414"
+		},
+		"AzureBlobStorage1_connectionString": {
+			"value": ""
+		},
+		"AzureSqlDatabase1_password": {
+			"value": ""
+		},
+		"LS_BlobStorag9956gen2_connectionString": {
+			"value": ""
+		},
+		"SqlServer1_connectionString": {
+			"value": ""
+		},
+		"ls_fabric_lakehouse_servicePrincipalCredential": {
+			"value": ""
+		},
+		"AzureSqlDatabase1_properties_typeProperties_server": {
+			"value": "aman9956.database.windows.net"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_database": {
+			"value": "database_test"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_userName": {
+			"value": "aman9956"
+		},
+		"ls_fabric_lakehouse_properties_typeProperties_tenant": {
+			"value": "499bc21a-7640-4bff-a633-576f46fd6bf4"
+		},
+		"ls_fabric_lakehouse_properties_typeProperties_servicePrincipalId": {
+			"value": "e6b6cfc1-cab1-492e-ba41-ef53f5600410"
+		},
+		"OnPremisesIntegrationRuntime_properties_typeProperties_linkedInfo_resourceId": {
+			"value": "/subscriptions/bb39cd94-200a-48c0-9f3b-4cc84dc58b4f/resourcegroups/rg_aman/providers/Microsoft.DataFactory/factories/adf-aman-test/integrationruntimes/SQLIntegrationRuntime"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
